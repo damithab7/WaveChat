@@ -18,10 +18,10 @@ export default function WelcomeScreen() {
 
   const logo = 
     applied === "dark"
-    ? require("../../assets/logo_dark_2.png") : require("../../assets/logo_light_2.png");
+    ? require("../../assets/logo_dark_2.png") : require("../../assets/logo_dark_2.png");
 
   return (
-    <SafeAreaView className="flex-1 items-center justify-center bg-purple-700">
+    <SafeAreaView className="flex-1 items-center justify-center bg-cyan-700">
 
       <View>
         <Image
@@ -32,15 +32,15 @@ export default function WelcomeScreen() {
       </View>
 
       <View className="mt-10 mb-20 justify-center items-center text-center px-10">
-         <Text className="text-4xl font-bold text-white">Welcome to WaveChat</Text>
+         <Text className="text-3xl font-bold text-white">Welcome to WaveChat</Text>
          <Text className="text-sm text-gray-100">Unlimited Free messages and calls</Text>
       </View>
 
-      <View className="absolute bottom-20 w-full px-10">
+      <View className="absolute bottom-12 w-full px-10">
          <Pressable className="rounded-full bg-white h-10 items-center justify-center" onPress={()=>{
-            navigation.replace("SignUpScreen");
+            navigation.replace("ContactScreen");
          }}>
-            <Text className="font-bold text-base text-purple-600">Start Now</Text>
+            <Text className="font-bold text-base text-cyan-600">Start Now</Text>
          </Pressable>
       </View>
 

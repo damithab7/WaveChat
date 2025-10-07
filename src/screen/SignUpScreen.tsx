@@ -17,12 +17,13 @@ import { RootStack } from "../../App";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useUserRegistration } from "../components/UserContext";
-import { validateFirstName } from "../util/Validation";
+import { validateFirstName, validateLastName } from "../util/Validation";
 import "../../global.css";
 
 type SignUpProps = NativeStackNavigationProp<RootStack, "SignUpScreen">;
 
 export default function SignUpScreen() {
+
   const navigation = useNavigation<SignUpProps>();
   const { applied } = useTheme();
   const logo =
@@ -39,24 +40,29 @@ export default function SignUpScreen() {
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "android" ? 100 : 100}
-        className="flex-1 items-center dark:bg-slate-950"
+        className="flex-1 items-center bg-white"
       >
         <SafeAreaView className="justify-center items-center p-5">
           <StatusBar hidden={true} />
-          <Image source={logo} className="h-40 w-36" />
-          <View className="w-full justify-start items-start">
-            <Text className="font-bold text-slate-500 dark:text-slate-100">
-              Create your account and start the conversation TODAY
+          <Image
+            source={require("../../assets/logo_light_2.png")}
+            style={{ height: 120, width: 200 }}
+          />
+          <View className="w-full justify-center items-center">
+            <Text className="font-bold text-xl text-black">
+              Profile info
+            </Text>
+            <Text className="font-bold text-base text-gray-900">
+              Enter your details
             </Text>
           </View>
-          <View className="self-stretch">
+          <View className="w-screen"></View>
+          <View className="self-stretch px-5">
             <View className="w-full my-3 text-white">
               <FloatingLabelInput
                 label={"Enter your first name"}
                 value={userData.firstName}
-                customLabelStyles={{colorFocused: "white"}}
                 animationDuration={70}
-                inputStyles={style.textInputColor}
                 onChangeText={(text) => {
                   setUserData((previous) => ({
                     ...previous,
@@ -82,10 +88,10 @@ export default function SignUpScreen() {
         </SafeAreaView>
         <View className="absolute bottom-5 w-full p-5">
           <Pressable
-            className="bg-green-600 h-14 justify-center items-center rounded-full"
+            className="justify-center items-center bg-cyan-700 w-full h-12 rounded-full"
             onPress={() => {
               let validFirstName = validateFirstName(userData.firstName);
-              let validLastName = validateFirstName(userData.lastName);
+              let validLastName = validateLastName(userData.lastName);
               if(validFirstName){
                 Toast.show({
                   type: ALERT_TYPE.WARNING,
@@ -99,14 +105,21 @@ export default function SignUpScreen() {
                   textBody: validLastName
                 });
               }else{
-                navigation.navigate("ContactScreen");
+                navigation.navigate("AvatarScreen");
               }
             }}
           >
-            <Text className="text-slate-100 dark:text-slate-100 font-bold text-2xl">
+            <Text className="text-white font-bold text-base">
               Next
             </Text>
           </Pressable>
+        </View>
+        <View className="absolute bottom-5 w-full">
+          <View className="justify-center items-center">
+            <Text className="text-xs font-bold text-gray-500">
+              © 2025{" "}{process.env.EXPO_PUBLIC_APP_OWNER}
+            </Text>
+          </View>
         </View>
       </KeyboardAvoidingView>
   );

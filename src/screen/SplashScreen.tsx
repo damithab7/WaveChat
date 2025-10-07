@@ -12,6 +12,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStack } from "../../App";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../theme/ThemeProvider";
+import { useWebSocketPing } from "../socket/UseWebSocketPing";
 
 type Props = NativeStackNavigationProp<RootStack, "SplashScreen">;
 
@@ -21,11 +22,13 @@ export default function SplashScreen() {
 
   const opacity = useSharedValue(0);
 
+  useWebSocketPing(60000); // 1000 * 60 * 4
+
   useEffect(() => {
-    opacity.value = withTiming(1, { duration: 2000 });
+    opacity.value = withTiming(1, { duration: 3000 });
 
     const timer = setTimeout(()=>{
-      navigation.replace("WelcomeScreen");
+      // navigation.replace("WelcomeScreen");
     }, 3000);
 
     return() =>{

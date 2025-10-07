@@ -20,10 +20,7 @@ import CountryPicker, {
   CountryCode,
 } from "react-native-country-picker-modal";
 import { useUserRegistration } from "../components/UserContext";
-import {
-  ALERT_TYPE,
-  Toast,
-} from "react-native-alert-notification";
+import { ALERT_TYPE, Toast } from "react-native-alert-notification";
 import { validateCountryCode, validatePhoneNo } from "../util/Validation";
 
 type ContactProps = NativeStackNavigationProp<RootStack, "ContactScreen">;
@@ -43,24 +40,22 @@ export default function ContactScreen() {
     <SafeAreaView className="flex-1 bg-white items-center">
       <StatusBar hidden={true} />
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 100}
+        behavior={"padding"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
+        className="flex-1"
       >
-        <View className="p-5 items-center">
-          <View>
-            <Image
-              source={require("../../assets/logo_light_2.png")}
-              className="h-40 w-36"
-            />
-          </View>
-          <View>
-            <Text className="text-slate-600 font-bold">
-              We use your contacts to help you find friends who are already on
-              the app. Your contacts stay private.
+        <View className="p-10 items-center">
+          <View className="mb-5">
+            <Text className="text-black font-bold text-xl">
+              Enter your phone number
+            </Text>
+            <Text className="text-gray-900 mt-2">
+              Make sure you enter a correct number and can recieve SMS and
+              calls.
             </Text>
           </View>
           <View className="mt-5 w-full">
-            <View className="border-b-2 border-b-green-600 justify-center items-center flex-row h-14 my-3">
+            <View className="border-b-hairline border-b-gray-600 items-center flex-row h-14 my-3 justify-between">
               <CountryPicker
                 countryCode={countryCode}
                 withFilter
@@ -82,17 +77,17 @@ export default function ContactScreen() {
               />
 
               <AntDesign
-                name="caret-down"
+                name="down-circle"
                 size={18}
                 color="black"
-                style={{ marginTop: 5 }}
+                style={{ marginTop: 5, color: "gray" }}
               />
             </View>
 
             <View className="mt-2 flex flex-row justify-center">
               <TextInput
                 inputMode="tel"
-                className="h-16 font-bold text-lg border-y-2 border-y-green-600 w-[18%]"
+                className="h-14 text-lg border-b-hairline border-b-gray-600 w-[18%]"
                 placeholder="+94"
                 editable={false}
                 value={country ? `+${country.callingCode}` : callingCode}
@@ -102,48 +97,55 @@ export default function ContactScreen() {
               />
               <TextInput
                 inputMode="tel"
-                className="h-16 font-bold text-lg border-y-2 border-y-green-600 w-[80%] ms-2 ps-2"
-                placeholder="77 #### ###"
+                className="h-14 text-lg border-b-hairline border-b-gray-600 w-[80%] ms-3 ps-3"
+                placeholder="Phone number"
                 value={phoneNo}
                 onChangeText={(text) => {
                   setPhoneNo(text);
                 }}
               />
             </View>
-            <View className="mt-12 w-full">
-              <Pressable
-                className="justify-center items-center bg-green-600 w-full h-14 rounded-full"
-                onPress={() => {
-                  const validCountryCode = validateCountryCode(callingCode);
-                  const validPhoneNo = validatePhoneNo(phoneNo);
+          </View>
+          <View className="w-full px-10 mt-6">
+            <Pressable
+              className="justify-center items-center bg-cyan-700 w-full h-12 rounded-full"
+              onPress={() => {
+                const validCountryCode = validateCountryCode(callingCode);
+                const validPhoneNo = validatePhoneNo(phoneNo);
 
-                  if (validCountryCode) {
-                    Toast.show({
-                      type: ALERT_TYPE.WARNING,
-                      title: "Warning",
-                      textBody: validCountryCode,
-                    });
-                  } else if (validPhoneNo) {
-                    Toast.show({
-                      type: ALERT_TYPE.WARNING,
-                      title: "Warning",
-                      textBody: validPhoneNo,
-                    });
-                  } else {
-                    setUserData((previous) => ({
-                      ...previous,
-                      countryCode: country
-                        ? `+${country.callingCode}`
-                        : callingCode,
-                      contactNo: phoneNo,
-                    }));
-                    navigation.replace("AvatarScreen");
-                  }
-                }}
-              >
-                <Text className="text-2xl font-bold text-slate-50">Next</Text>
-              </Pressable>
-            </View>
+                if (validCountryCode) {
+                  Toast.show({
+                    type: ALERT_TYPE.WARNING,
+                    title: "Warning",
+                    textBody: validCountryCode,
+                  });
+                } else if (validPhoneNo) {
+                  Toast.show({
+                    type: ALERT_TYPE.WARNING,
+                    title: "Warning",
+                    textBody: validPhoneNo,
+                  });
+                } else {
+                  setUserData((previous) => ({
+                    ...previous,
+                    countryCode: country
+                      ? `+${country.callingCode}`
+                      : callingCode,
+                    contactNo: phoneNo,
+                  }));
+                  navigation.replace("SignUpScreen");
+                }
+              }}
+            >
+              <Text className="text-base font-medium text-white">Next</Text>
+            </Pressable>
+          </View>
+        </View>
+        <View className="absolute bottom-5 w-full">
+          <View className="justify-center items-center">
+            <Text className="text-xs font-bold text-gray-500">
+              © 2025{" "}{process.env.EXPO_PUBLIC_APP_OWNER}
+            </Text>
           </View>
         </View>
       </KeyboardAvoidingView>

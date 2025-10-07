@@ -13,7 +13,7 @@ export const validateLastName = (name:string): string | null =>{
 }
 
 export const validateCountryCode = (countryCode:string): string | null =>{
-   const regex = /^\+[1-9]d{0,3}$/;
+   const regex = /^\+[1-9]\d{0,3}$/;
    if(!countryCode){
       return "Country code is required";
    }
@@ -25,7 +25,7 @@ export const validateCountryCode = (countryCode:string): string | null =>{
 }
 
 export const validatePhoneNo = (phoneNo:string): string | null =>{
-   const regex = /^\[1-9][0-9]{6,14}$/;
+   const regex = /^[1-9][0-9]{6,14}$/;
    if(!phoneNo){
       return "Contact number is required";
    }

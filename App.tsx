@@ -12,6 +12,16 @@ import { UserRegistrationProvider } from "./src/components/UserContext";
 import WelcomeScreen from "./src/screen/WelcomeScreen";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import AvatarScreen from "./src/screen/AvatarScreen";
+import { useContext } from "react";
+import { AuthContext, AuthProvider } from "./src/components/AuthProvider";
+import HomeTabs from "./src/screen/HomeTabs";
+import SingleChatScreen from "./src/screen/SingleChatScreen";
+import ProfileScreen from "./src/screen/ProfileScreen";
+import NewChatScreen from "./src/screen/NewChatScreen";
+import NewContactScreen from "./src/screen/NewContactScreen";
+import SignOutScreen from "./src/screen/SignOut";
+import { WebSocketProvider } from "./src/socket/WebSocketProvider";
+import StatusScreen from "./src/screen/StatusScreen";
 
 export type RootStack = {
   SplashScreen: undefined;
@@ -22,66 +32,115 @@ export type RootStack = {
   ContactScreen: undefined;
   WelcomeScreen: undefined;
   AvatarScreen: undefined;
+  SingleChatScreen: {
+    chatId: number;
+    friendName: string;
+    lastSeenTime: string;
+    profileImage: string;
+  };
+  NewChatScreen: undefined;
+  NewContactScreen: undefined;
+  SignOutScreen: undefined;
+  ProfileScreen: undefined;
 };
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStack>();
 
-export default function App() {
+function ChatApp() {
+  const auth = useContext(AuthContext);
   return (
-    <AlertNotificationRoot>
+    <WebSocketProvider userId={auth ? Number(auth.userId) : 0}>
       <ThemeProvider>
         <UserRegistrationProvider>
           <NavigationContainer>
-            <SafeAreaProvider style={{ backgroundColor: "black" }}>
+            <SafeAreaProvider className="bg-white dark:bg-black" >
               <Stack.Navigator
-                initialRouteName="ContactScreen"
-                screenOptions={{ animation: "slide_from_right" }}
+                initialRouteName="SplashScreen"
+                screenOptions={{ animation: "slide_from_right"}}
               >
-                <Stack.Screen
-                  name="SplashScreen"
-                  component={SplashScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="WelcomeScreen"
-                  component={WelcomeScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="SignUpScreen"
-                  component={SignUpScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="SignInScreen"
-                  component={SignInScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="HomeScreen"
-                  component={HomeScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="SettingsScreen"
-                  component={SettingsScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="ContactScreen"
-                  component={ContactScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
-                <Stack.Screen
-                  name="AvatarScreen"
-                  component={AvatarScreen}
-                  options={{ headerShown: false }}
-                ></Stack.Screen>
+                {auth?.isLoading ? (
+                  <Stack.Screen
+                    name="SplashScreen"
+                    component={SplashScreen}
+                    options={{ headerShown: false }}
+                  />
+                ) : auth?.userId === null ? (
+                  <Stack.Group>
+                    <Stack.Screen
+                      name="WelcomeScreen"
+                      component={WelcomeScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="SignUpScreen"
+                      component={SignUpScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="ContactScreen"
+                      component={ContactScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="AvatarScreen"
+                      component={AvatarScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="SignInScreen"
+                      component={SignInScreen}
+                      options={{ headerShown: false }}
+                    />
+                  </Stack.Group>
+                ) : (
+                  <Stack.Group>
+                    <Stack.Screen
+                      name="HomeScreen"
+                      component={HomeTabs}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="SingleChatScreen"
+                      component={SingleChatScreen}
+                    />
+                    <Stack.Screen
+                      name="ProfileScreen"
+                      component={ProfileScreen}
+                    />
+                    <Stack.Screen
+                      name="SettingsScreen"
+                      component={SettingsScreen}
+                    />
+                    <Stack.Screen
+                      name="NewChatScreen"
+                      component={NewChatScreen}
+                    />
+                    <Stack.Screen
+                      name="NewContactScreen"
+                      component={NewContactScreen}
+                    />
+                    <Stack.Screen
+                      name="SignOutScreen"
+                      component={SignOutScreen}
+                      options={{headerShown: false}}
+                    />
+                  </Stack.Group>
+                )}
               </Stack.Navigator>
             </SafeAreaProvider>
           </NavigationContainer>
         </UserRegistrationProvider>
       </ThemeProvider>
+    </WebSocketProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <AlertNotificationRoot>
+      <AuthProvider>
+        <ChatApp />
+      </AuthProvider>
     </AlertNotificationRoot>
   );
 }

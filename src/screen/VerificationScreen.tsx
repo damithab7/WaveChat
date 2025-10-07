@@ -1,6 +1,6 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function ContactScreen(){
+export default function VerificationScreen(){
    return(
       <SafeAreaView>
          
