@@ -29,7 +29,7 @@ export default function HomeScreen() {
   const [search, setSearch] = useState("");
   const chatList = useChatList();
   const [isModalVisible, setModalVisible] = useState(false);
-  useWebSocketPing(30000);
+  // useWebSocketPing(30000);
   const { applied } = useTheme();
   const textColor = applied === "dark" ? "#00B8DB" : "#00B8DB";
   const bgColor = applied === "dark" ? "#fff" : "#fff";
@@ -88,7 +88,7 @@ export default function HomeScreen() {
                       {/* content view */}
 
                       <View
-                        className="bg-white dark:bg-black rounded-md w-48 mt-10 left-2 border-hairline border-white" 
+                        className="bg-white dark:bg-black rounded-md w-48 mt-10 left-2 border-hairline border-white"
                         style={{
                           shadowColor: "#000",
                           shadowOffset: { width: 0, height: 2 },
@@ -98,37 +98,52 @@ export default function HomeScreen() {
                         }}
                       >
                         <TouchableOpacity
-                          className="h-12 mt-4 justify-center items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400 flex-row"
+                          className="h-12 mt-4 justify-center items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400 flex-row me-2"
                           onPress={() => {
                             navigation.navigate("SettingsScreen");
                             setModalVisible(false);
                           }}
                         >
-                          <Ionicons name="settings" className="mt-1 pe-1" size={18} color={textColor} />
+                          <Ionicons
+                            name="settings"
+                            className="mt-1 pe-2"
+                            size={18}
+                            color={textColor}
+                          />
                           <Text className="font-medium text-lg text-black dark:text-white">
                             Settings
                           </Text>
                         </TouchableOpacity>
                         <TouchableOpacity
-                          className="h-12 mt-4 justify-center flex-row items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400"
+                          className="h-12 mt-4 justify-center flex-row items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400 me-2"
                           onPress={() => {
                             setModalVisible(false);
                             navigation.navigate("NewChatScreen");
                           }}
                         >
-                          <Ionicons name="chatbubble" className="mt-1 pe-1" size={18} color={textColor} />
+                          <Ionicons
+                            name="chatbubble"
+                            className="mt-1 pe-2"
+                            size={18}
+                            color={textColor}
+                          />
                           <Text className="font-medium text-lg text-black dark:text-white">
                             New Chat
                           </Text>
                         </TouchableOpacity>
                         <TouchableOpacity
-                          className="h-12 mt-4 justify-center flex-row items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400"
+                          className="h-12 mt-4 justify-center flex-row items-start border-b-hairline border-b-gray-300 dark:border-b-gray-400 me-2"
                           onPress={() => {
                             navigation.navigate("SignOutScreen");
                             setModalVisible(false);
                           }}
                         >
-                          <Ionicons name="log-out" className="mt-1 pe-1" size={18} color={textColor} />
+                          <Ionicons
+                            name="log-out"
+                            className="mt-1 pe-2"
+                            size={18}
+                            color={textColor}
+                          />
                           <Text className="font-medium text-lg text-black dark:text-white">
                             Log out
                           </Text>
@@ -160,7 +175,7 @@ export default function HomeScreen() {
 
   const renderItem = ({ item }: { item: Chat }) => (
     <TouchableOpacity
-      className="flex-row items-center py-2 px-3 bg-gray-50 dark:bg-black my-0.5"
+      className="flex-row items-center py-2 px-3 bg-white dark:bg-black my-0.5"
       onPress={() => {
         navigation.navigate("SingleChatScreen", {
           chatId: item.friendId,
@@ -202,13 +217,24 @@ export default function HomeScreen() {
           >
             {item.friendName}
           </Text>
-          <Text className="font-medium text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <Text className="font-medium text-xs text-gray-500 dark:text-gray-400">
             {formatChatTime(item.lastTimeStamp)}
           </Text>
         </View>
         <View className="flex-row justify-between items-center">
+          <Ionicons
+            name={
+              item.status === "READ"
+                ? "checkmark-done-sharp"
+                : item.status === "DELIVERED"
+                  ? "checkmark-done-sharp"
+                  : "checkmark"
+            }
+            size={16}
+            color={item.status === "READ" ? "#0284c7" : "#9ca3af"}
+          />
           <Text
-            className="text-gray-500 flex-1 text-base dark:text-gray-300"
+            className="text-gray-500 flex-1 ms-1 text-base dark:text-gray-300"
             numberOfLines={1}
             ellipsizeMode="tail"
           >
@@ -229,9 +255,9 @@ export default function HomeScreen() {
   return (
     <SafeAreaView
       className="flex-1 bg-white dark:bg-black"
-      edges={["right","bottom", "left"]}
+      edges={["right", "bottom", "left"]}
     >
-      <StatusBar hidden={false}/>
+      <StatusBar hidden={false} />
       <View className="items-center flex-row mx-3 border-gray-300 border-y-hairline border-x-hairline rounded-2xl px-3 h-14 mt-3 mb-2">
         <Ionicons name="search" size={20} color={"gray"} />
         <TextInput
@@ -241,7 +267,7 @@ export default function HomeScreen() {
           onChangeText={(text) => setSearch(text)}
         />
       </View>
-      <View className="mt-2 px-4">
+      <View className="mt-2 mb-1 px-4">
         <Text className="text-black font-semibold dark:text-gray-300 text-base">
           All your chats
         </Text>
@@ -258,7 +284,7 @@ export default function HomeScreen() {
           className="h-10 w-10 rounded-3xl justify-center items-center"
           onPress={() => navigation.navigate("NewChatScreen")}
         >
-          <Ionicons name="chatbox-ellipses" size={26} color={bgColor}/>
+          <Ionicons name="chatbox-ellipses" size={26} color={bgColor} />
         </TouchableOpacity>
       </View>
     </SafeAreaView>

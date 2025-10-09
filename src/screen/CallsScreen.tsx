@@ -52,6 +52,9 @@ export default function CallsScreen() {
               }}
               className="h-full w-full rounded-full"
             />
+            <View className="absolute bottom-0 right-0 bg-red-600 rounded-full h-6 w-6 justify-center items-center border-2 border-white dark:border-black">
+              <Ionicons name="arrow-back" size={16} color="white" />
+            </View>
           </View>
           <View className="flex-1 ms-4">
             <Text className="font-medium text-xl text-gray-700 dark:text-white">
@@ -71,6 +74,9 @@ export default function CallsScreen() {
               }}
               className="h-full w-full rounded-full"
             />
+            <View className="absolute bottom-0 right-0 bg-cyan-600 rounded-full h-6 w-6 justify-center items-center border-2 border-white dark:border-black">
+              <Ionicons name="arrow-forward" size={16} color="white" />
+            </View>
           </View>
           <View className="flex-1 ms-4">
             <Text className="font-medium text-xl text-gray-700 dark:text-white">

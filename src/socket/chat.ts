@@ -24,6 +24,13 @@ export interface Chat{
    status: string;
    message: string;
 }
+
+export interface Status{
+   id:number;
+   displayName: string;
+   path: string;
+   title:string;
+}
 export interface WSRequest{
    type:string;
    fromUserId?:number;

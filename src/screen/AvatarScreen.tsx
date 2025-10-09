@@ -18,8 +18,15 @@ import { ALERT_TYPE, Toast } from "react-native-alert-notification";
 import { createNewAccount } from "../api/UserService";
 import { AntDesign } from "@expo/vector-icons";
 import { AuthContext } from "../components/AuthProvider";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { RootStack } from "../../App";
+import { useNavigation } from "@react-navigation/native";
+
+type AvatarScreenProp = NativeStackNavigationProp<RootStack, "AvatarScreen">;
 
 export default function AvatarScreen() {
+  const navigation = useNavigation<AvatarScreenProp>();
+
   const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const { userData, setUserData } = useUserRegistration();
@@ -140,34 +147,12 @@ export default function AvatarScreen() {
                   textBody: "Select a profile image or an avatar",
                 });
               } else {
-                try {
-                  setLoading(true);
-                  const response = await createNewAccount(userData);
-                  console.log("What?");
-                  if (response.status) {
-                    const id = response.userId;
-                    console.log(id);
-                    if (auth) {
-                      await auth.signUp(String(id)); 
-                      // navigation.replace("HomeScreen");
-                    }
-                  } else {
-                    Toast.show({
-                      type: ALERT_TYPE.WARNING,
-                      title: "Warning",
-                      textBody: response.message,
-                    });
-                  }
-                } catch (error) {
-                  console.log(error);
-                } finally {
-                  setLoading(false);
-                }
+                navigation.navigate("PassKeyScreen");
               }
             }}
-            >
+          >
             {loading ? (
-              <ActivityIndicator size={"large"} color={"cyan"} />
+              <ActivityIndicator size={"large"} color={"white"} />
             ) : (
               <Text className="text-white font-bold text-base">
                 Create Account

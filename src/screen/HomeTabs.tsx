@@ -23,7 +23,7 @@ export default function HomeTabs() {
         tabBarIcon: ({color}) => {
           let iconName = "chatbubble-ellipses";
           if (route.name === "Chats") iconName = "chatbubble-ellipses";
-          else if (route.name === "Status") iconName = "logo-dropbox";
+          else if (route.name === "Status") iconName = "reload-circle-outline";
           else if (route.name === "Calls") iconName = "call";
           return <Ionicons name={iconName as any} size={24} color={color}/>;
         },
@@ -43,8 +43,8 @@ export default function HomeTabs() {
         component={ChatsScreen}
         options={{ headerShown: false }}
       />
-      <Tabs.Screen name="Calls" component={CallsScreens} options={{headerShown: false}}/>
       <Tabs.Screen name="Status" component={StatusScreens}  options={{headerShown: false}}/>
+      <Tabs.Screen name="Calls" component={CallsScreens} options={{headerShown: false}}/>
       
     </Tabs.Navigator>
   );

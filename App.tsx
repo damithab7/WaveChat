@@ -22,6 +22,7 @@ import NewContactScreen from "./src/screen/NewContactScreen";
 import SignOutScreen from "./src/screen/SignOut";
 import { WebSocketProvider } from "./src/socket/WebSocketProvider";
 import StatusScreen from "./src/screen/StatusScreen";
+import PassKeyScreen from "./src/screen/PassKeyScreen";
 
 export type RootStack = {
   SplashScreen: undefined;
@@ -42,6 +43,7 @@ export type RootStack = {
   NewContactScreen: undefined;
   SignOutScreen: undefined;
   ProfileScreen: undefined;
+  PassKeyScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStack>();
@@ -79,6 +81,11 @@ function ChatApp() {
                     <Stack.Screen
                       name="ContactScreen"
                       component={ContactScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="PassKeyScreen"
+                      component={PassKeyScreen}
                       options={{ headerShown: false }}
                     />
                     <Stack.Screen

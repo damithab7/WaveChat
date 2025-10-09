@@ -5,6 +5,7 @@ export interface UserRegistrationData{
    lastName: string;
    contactNo: string;
    countryCode: string;
+   passKey: string;
    profileImage: string|null;
 }
 
@@ -23,6 +24,7 @@ export const UserRegistrationProvider: React.FC<{children: ReactNode}> = ({child
       lastName: "",
       contactNo: "",
       countryCode: "",
+      passKey: "",
       profileImage: null,
    });
 
