@@ -98,9 +98,9 @@ export default function NewContactScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-black dark:border-t-hairline dark:border-t-gray-600">
-      <View className="flex-1 px-5">
-        <View className="flex-row items-center gap-x-2  h-14">
+    <SafeAreaView className="flex-1 bg-white dark:bg-black dark:border-t-hairline dark:border-t-gray-600" edges={["right","bottom","left"]}>
+      <View className="flex-1 px-6 py-8">
+        <View className="flex-row items-center gap-x-2 h-14">
           <Feather name="user" size={24} color={textColor} />
           <View className="flex-1 h-14">
             <FloatingLabelInput
@@ -225,7 +225,7 @@ export default function NewContactScreen() {
         </View>
         <View className="mt-10">
           <Pressable
-            className="bg-cyan-600 h-10 items-center justify-center rounded-3xl"
+            className="bg-cyan-600 h-12 items-center justify-center rounded-3xl"
             onPress={() => {
               const firstNameValid = validateFirstName(firstName);
               const lastNameValid = validateLastName(lastName);

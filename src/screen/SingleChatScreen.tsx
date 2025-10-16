@@ -47,7 +47,6 @@ export default function SingleChatScreen({
   const friend = singleChat.friend;
   const sendMessages = useSendChat();
   const [input, setInput] = useState("");
-  const { socket, sendMessage } = useWebSocket();
 
   const { applied } = useTheme();
   const textColor = applied === "dark" ? "#fff" : "#000";
@@ -70,7 +69,7 @@ export default function SingleChatScreen({
     navigation.setOptions({
       title: "",
       headerLeft: () => (
-        <View className="flex-row items-center gap-2 pb-2 bg-white dark:bg-black">
+        <View className="flex-row items-center gap-2 pb-2 py-1 bg-white dark:bg-black">
           <TouchableOpacity
             className="justify-center items-center"
             onPress={() => {
@@ -79,14 +78,16 @@ export default function SingleChatScreen({
           >
             <Ionicons name="arrow-back-sharp" size={24} color={textColor} />
           </TouchableOpacity>
-          <TouchableOpacity className="h-14 w-14 rounded-full border-1 border-gray-300 justify-center items-center">
+          <TouchableOpacity className="h-14 w-14 rounded-full border-1 border-gray-300 justify-center items-center"
+            
+          >
             <Image
               source={{ uri: profileImage }}
-              className="h-14 w-14 rounded-full"
+              className="h-12 w-12 rounded-full"
             />
           </TouchableOpacity>
           <View className="space-y-2 ">
-            <Text className="font-bold text-2xl text-black dark:text-white">
+            <Text className="font-semibold text-xl text-black dark:text-white">
               {friend ? friend.firstName + " " + friend.lastName : friendName}
             </Text>
             <Text className="text-xs font-bold text-gray-500 dark:text-gray-300">

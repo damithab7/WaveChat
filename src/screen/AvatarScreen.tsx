@@ -28,7 +28,6 @@ export default function AvatarScreen() {
   const navigation = useNavigation<AvatarScreenProp>();
 
   const [image, setImage] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
   const { userData, setUserData } = useUserRegistration();
 
   const pickImage = async () => {
@@ -132,7 +131,6 @@ export default function AvatarScreen() {
 
         <View className="w-full px-5">
           <Pressable
-            disabled={loading ? true : false}
             className="justify-center items-center bg-cyan-700 w-full h-12 rounded-full"
             onPress={async () => {
               const validProfile = validateProfileImage(
@@ -151,13 +149,7 @@ export default function AvatarScreen() {
               }
             }}
           >
-            {loading ? (
-              <ActivityIndicator size={"large"} color={"white"} />
-            ) : (
-              <Text className="text-white font-bold text-base">
-                Create Account
-              </Text>
-            )}
+            <Text className="text-white font-bold text-base">Next</Text>
           </Pressable>
         </View>
       </View>

@@ -255,7 +255,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView
       className="flex-1 bg-white dark:bg-black"
-      edges={["right", "bottom", "left"]}
+      edges={["right", "left","bottom"]}
     >
       <StatusBar hidden={false} />
       <View className="items-center flex-row mx-3 border-gray-300 border-y-hairline border-x-hairline rounded-2xl px-3 h-14 mt-3 mb-2">

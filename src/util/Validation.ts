@@ -61,7 +61,7 @@ export const validateProfileImage = (
 export const validatePassKey = (
    passKey:string
 ): string | null =>{
-   const regex = /^[1-9][0-9]{6,14}$/;
+   const regex = /^\d{4}$/;
    if(!passKey){
       return "Pass key is required!";
    }

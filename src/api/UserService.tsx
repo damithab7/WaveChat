@@ -15,6 +15,7 @@ export const createNewAccount = async (
   formData.append("lastName", userRegistrationData.lastName);
   formData.append("countryCode", userRegistrationData.countryCode);
   formData.append("contactNo", userRegistrationData.contactNo);
+  formData.append("passKey", userRegistrationData.passKey);
   formData.append("profileImage", {
     uri: userRegistrationData.profileImage,
     name: "profile.png",

@@ -142,10 +142,10 @@ export default function StatusScreen() {
 
     if (response.status) {
       console.log("statusUploaded!");
-      if(selectedImage){
+      if (selectedImage) {
         setFinalImage(selectedImage);
       }
-      if(statusText){
+      if (statusText) {
         setStatusText(statusText);
       }
     } else {
@@ -252,7 +252,7 @@ export default function StatusScreen() {
                           <TextInput
                             keyboardType="default"
                             placeholder="Enter your text"
-                            className=" flex-1 min-h-16 ps-4 font-normal text-base bg-white dark:color-white dark:bg-black border-hairline dark:placeholder:color-gray-300 dark:border-white rounded-xl"
+                            className=" flex-1 min-h-16 ps-4 font-normal text-base bg-white dark:bg-black border-hairline dark:placeholder:color-gray-300 dark:border-white rounded-xl"
                             onChangeText={(text) => {
                               setStatusText(text);
                             }}
@@ -323,10 +323,8 @@ export default function StatusScreen() {
           <TouchableOpacity
             className="flex-row items-center py-2 px-4 bg-gray-50 dark:bg-black my-0.5"
             onPress={() => {
-              if (myStatus) {
-                if (!finalImage) {
-                  setFinalImage(myStatus.path);
-                }
+              if (myStatus?.path) {
+                setFinalImage(myStatus.path);
                 setImageVisible(true);
               } else {
                 if (finalImage) {
@@ -342,7 +340,7 @@ export default function StatusScreen() {
                 source={{
                   uri: myStatus?.path
                     ? myStatus.path
-                    : finalImage && finalImage.trim()
+                    : finalImage
                       ? finalImage
                       : userProfile?.profileImage,
                 }}

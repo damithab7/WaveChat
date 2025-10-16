@@ -12,7 +12,6 @@ import { ALERT_TYPE, Toast } from "react-native-alert-notification";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../theme/ThemeProvider";
 import { FloatingLabelInput } from "react-native-floating-label-input";
-import { useState } from "react";
 import { RootStack } from "../../App";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -32,9 +31,6 @@ export default function SignUpScreen() {
       : require("../../assets/logo_light_2.png");
 
   const { userData, setUserData } = useUserRegistration();
-
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
 
   return (
       <KeyboardAvoidingView

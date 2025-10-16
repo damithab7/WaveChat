@@ -8,9 +8,11 @@ export function useSingleChat(friendId: number) {
    const [friend, setFriend] = useState<User>();
 
    useEffect(() => {
+      
       if (!socket) {
          return;
       }
+
       sendMessage({ type: "get_single_chat", friendId });
       sendMessage({type: "get_friend_data", friendId});
 
@@ -32,8 +34,6 @@ export function useSingleChat(friendId: number) {
             }
           }
       };
-
-      
 
       socket.addEventListener("message", onMessage);
 
